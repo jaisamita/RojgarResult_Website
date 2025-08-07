@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Left Fixed Button in Marquee</title>
+  <style>
+    .marquee-container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 50px;
+      overflow: hidden;
+      border: 2px solid #333;
+      background: #f2f2f2;
+      margin: 20px auto;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 40s linear infinite;text-decoration:underline;
+      font-size: 18px;
+      line-height: 50px;
+      padding-left: 100%;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+   .fixed-button {
+      position: absolute;
+      left: 10px; /* ⬅️ Left-aligned */
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+	
+	/* Container styles */
+.scrolling-text-container {
+    background-color: #eff5ff;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Inner container styles */
+.scrolling-text-inner {
+    display: flex;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+/* Text styles */
+.scrolling-text {
+    display: flex;
+}
+
+.scrolling-text-item {
+    padding: 0 30px;
+}
+
+/* Apply the animation to the text items */
+.scrolling-text-inner>div {
+    animation: var(--direction) var(--marquee-speed) linear infinite;
+}
+
+/* Pause the animation when a user hovers over it */
+.scrolling-text-container:hover .scrolling-text-inner>div {
+    animation-play-state: paused;
+}
+
+/* Setting the Animation using Keyframes */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes scroll-right {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+  </style>
+</head>
+<body>
+<div class="scrolling-text-container">
+    <div class="scrolling-text-inner" style="--marquee-speed: 3s; --direction:scroll-left" role="arquee">
+        <div class="scrolling-text">
+            <div class="scrolling-text-ite">Your First Announcement</div>
+            <div class="scrolling-text-item">Your Second Announcement</div>
+            <!-- Add More Items Here -->
+        </div>
+    </div>
+</div>
+
+
+
+  <div class="marquee-container">
+    <button class="fixed-button">Info</button>
+    <div class="marquee-content">
+      💡 Don't miss our special offers running this week only! 💡
+    </div>
+  </div>
+
+
+
+<div class="bg-image hover-overlay hover-zoom hover-shadow ripple">
+  <img src="https://mdbcdn.b-cdn.net/img/new/fluid/city/113.webp" style="height:300px;width:300px;" />
+  <a href="#!">
+    <div class="mask" style="background-color: hsla(195, 83%, 58%, 0.2)"></div>
+  </a>
+</div>
+
+
+<img
+  src="https://mdbcdn.b-cdn.net/img/new/standard/city/041.webp"
+  class="w-100 hover-shadow" style="height:300px;width:300px;"
+  alt="Hollywood Sign on The Hill"
+/>
+
+</body>
+</html>

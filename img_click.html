@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My first Vue page</title>
+  <style>
+    #app > div {
+      border: solid black 1px;
+      width: 100%;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    figure {
+      width: 80px;
+      padding: 10px;
+      margin: 10px;
+      background-color: lightskyblue;
+      border-radius: 5px;
+    }
+
+    figcaption {
+      text-align: center;
+    }
+    
+    img {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div>
+    <figure v-for="x in manyFoods">
+      <img v-bind:src="x.url">
+      <figcaption>{{ x.name }}</figcaption>
+    </figure>
+	</div>
+  
+  
+  
+  <div id="app">
+    <img v-bind:src="myimg" height="400px;" width="50px;">
+  <ul>  <li v-for="x in manyFoods"  @:mouseover="myimg=x.url" >{{x.name}} </li></ul>
+
+</div>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+  const app = Vue.createApp({
+   data() {
+    return {
+	  myimg:'a.jpg',
+      manyFoods: [
+        {name: 'Wallpaper-1', url: 'a.jpg'},
+        {name: 'Wallpaper-2', url: 'b.jpg'},
+        {name: 'Wallpaper-3', url: 'c.jpg'},
+      ]
+    }
+   }
+  })
+  
+  app.mount('#app')
+
+</script>
+
+</body>
+</html>

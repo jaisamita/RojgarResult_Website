@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>What Can JavaScript Do?</h2>
+
+<p id="demo">JavaScript can hide HTML elements.</p>
+
+<button type="button" onclick="document.getElementById('demo').style.color='red'">RED</button>
+
+<button type="button" onclick="document.getElementById('demo').style.color='blue'">Blue</button>
+
+<button type="button" onclick="document.getElementById('demo').style.color='yellow'">Yellow</button>
+
+
+<button type="button" onclick="document.getElementById('demo').style.color='green'">Green</button>
+
+<button type="button" onclick="document.getElementById('demo').style.display='none'">Hide Text</button>
+
+<button type="button" onclick="document.getElementById('demo').style.fontSize='24px'">Big  Text</button>
+
+<button type="button" onclick="document.getElementById('demo').style.fontSize='14px'">Small  Text</button>
+
+
+ 
+<script>
+function myFunction() {
+  document.getElementById("demo1").innerHTML = "Paragraph changed.";
+}
+
+function myfun(){
+document.getElementById('demo2').innerHTML="Paragraph Again changes";
+}
+</script>
+</head>
+<body>
+
+
+<p id="demo1">A Paragraph.</p>
+<button type="button" onclick="myFunction()">Try it</button>
+
+
+<p id="demo2">A Paragraph-2</p>
+<button type="button" onclick="myfun()">Try again</button>
+
+</body>
+</html> 
